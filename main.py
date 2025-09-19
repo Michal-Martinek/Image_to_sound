@@ -5,6 +5,8 @@ import matplotlib.pyplot as plt
 import cv2
 from scipy.io.wavfile import write
 from moviepy import VideoFileClip, AudioFileClip
+from tqdm import tqdm
+
 VIDEO_PATH = "input_assets/Bad_Apple.mp4"
 AUDIO_PATH = "input_assets/audio.wav"
 
@@ -199,10 +201,7 @@ def video_compress(video_path, fps, output_filename='output/compressed.mp4', sam
     audio_signal = []
 
     # compress all video frames
-    for i, frame in enumerate(input_video_frames):
-        # count progress
-        print(i / frame_count * 100, "%")
-
+    for i, frame in enumerate(tqdm(input_video_frames, desc='compressing frames')):
         # time step generator (0.01 - 0.5)
         dT = 0.1
         t = i * dT
